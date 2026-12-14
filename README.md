@@ -8,7 +8,7 @@ Games so far:
 | --- | --- | --- |
 | **Quick Draw** | Click the moment the pad turns green, 5 rounds | Average reaction time (lower wins) |
 | **Dodge** | Slide left and right to avoid falling blocks | Blocks dodged |
-| **NFL Trivia** | 10 football questions, 15 seconds each | Points: up to 1,000 per answer (faster = more) plus streak bonuses |
+| **NFL Trivia** | 10 hard football questions, 12 seconds each | Points: up to 1,000 per answer (faster = more) plus streak bonuses |
 
 It's plain HTML, CSS and JavaScript: there's nothing to install or build.
 
@@ -77,7 +77,7 @@ Open `js/games/trivia-questions.js` and add a line like this anywhere in the lis
 { c: "Teams", q: "Which team plays in Green Bay?", a: "Packers", w: ["Bears", "Vikings", "Lions"] },
 ```
 
-`c` is the category, `q` the question, `a` the right answer and `w` three wrong answers. The answers get shuffled automatically. Stick to facts that won't change (past seasons, retired players, rules) so questions don't go out of date.
+`c` is the category, `q` the question, `a` the right answer and `w` three wrong answers. The answers get shuffled automatically. Make the wrong answers believable (same era, same division, close numbers), and stick to facts that won't change (past seasons, retired players, rules) so questions don't go out of date.
 
 ## Change the site name
 

@@ -26,7 +26,7 @@ const Site = (() => {
     {
       id: "trivia",
       title: "NFL Trivia",
-      blurb: "10 football questions against the clock. Answer fast for more points and build a streak.",
+      blurb: "10 hard football questions against the clock. Answer fast for more points and build a streak.",
       icon: "🏈",
       accent: "#4ade80",
       lowerIsBetter: false,
