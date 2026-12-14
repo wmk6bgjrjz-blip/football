@@ -34,6 +34,17 @@ const Site = (() => {
       lowerIsBetter: false,
       format: (s) => `${s.toLocaleString()} pts`,
     },
+    {
+      id: "pindrop",
+      title: "Pin Drop",
+      blurb: "We name a place, you drop a pin on the map. Football stadiums, the USA or the whole world. Closer = more points.",
+      icon: "📍",
+      accent: "#ff8a3d",
+      board: "pindrop-world", // the home page shows the top World score
+      boardLabel: "World",
+      lowerIsBetter: false,
+      format: (s) => `${s.toLocaleString()} pts`,
+    },
   ];
 
   const game = (id) => games.find((g) => g.id === id);

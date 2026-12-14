@@ -9,6 +9,7 @@ Games so far:
 | **Quick Draw** | Click the moment the pad turns green, 5 rounds | Average reaction time (lower wins) |
 | **Dodge** | Slide left and right to avoid falling blocks | Blocks dodged |
 | **NFL Trivia** | 10 football questions on Easy (15s), Medium (12s) or Hard (10s); each has its own leaderboard | Points: up to 1,000 per answer (faster = more) plus streak bonuses |
+| **Pin Drop** | We name a place, you drop a pin on the map. 10 places on the Football, USA or World map; each has its own leaderboard | Points: up to 1,000 per place (closer = more) |
 
 It's plain HTML, CSS and JavaScript: there's nothing to install or build.
 
@@ -78,6 +79,18 @@ Open `js/games/trivia-questions.js`. It has three lists, `easy`, `medium` and `h
 ```
 
 `c` is the category, `q` the question, `a` the right answer and `w` three wrong answers. The answers get shuffled automatically. Make the wrong answers believable (same era, same division, close numbers), and stick to facts that won't change (past seasons, retired players, rules) so questions don't go out of date.
+
+## Add Pin Drop places
+
+Open `js/games/pindrop-places.js`. It has three lists, `football`, `usa` and `world`. Add a line like this to the one that fits:
+
+```js
+["Landmark", "Space Needle", "Seattle, Washington", 47.6205, -122.3493],
+```
+
+That's the kind of place (shown as a label), what players are asked to find, where it is (shown after they guess), then latitude and longitude. To get those two numbers, right-click the spot in Google Maps and click the numbers at the top of the menu to copy them. Football and USA use a map of the lower 48 states, so keep Alaska and Hawaii out of those two lists.
+
+The map outlines in `js/games/pindrop-maps.js` come from public-domain map data ([Natural Earth](https://www.naturalearthdata.com/) and the US Census Bureau) and don't need changing.
 
 ## Change the site name
 

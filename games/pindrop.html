@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pin Drop</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="../js/config.js"></script>
+  <script defer src="../js/site.js"></script>
+  <script defer src="../js/scores.js"></script>
+  <script defer src="../js/game-page.js"></script>
+  <script defer src="../js/games/pindrop-geo.js"></script>
+  <script defer src="../js/games/pindrop-maps.js"></script>
+  <script defer src="../js/games/pindrop-places.js"></script>
+  <script defer src="../js/games/pindrop.js"></script>
+</head>
+<body data-page="Pin Drop" style="--accent: #ff8a3d">
+  <header class="topbar">
+    <a class="brand" href="../index.html" data-site-name>Arcade</a>
+    <div id="player-slot"></div>
+  </header>
+
+  <main class="wrap">
+    <a class="back" href="../index.html">← All games</a>
+    <div class="game-layout">
+      <section class="panel">
+        <div class="game-head">
+          <h1>Pin Drop</h1>
+          <p>We name a place and you drop a pin on the map where you think it is. The closer you get, the more points you score, up to 1,000 a place. There are 10 places a game, and each map has its own leaderboard.</p>
+        </div>
+
+        <div class="pd-stage" id="pd-stage">
+          <div class="pd-intro" id="pd-intro">
+            <div class="pd-icon" aria-hidden="true">📍</div>
+            <h2 id="pd-intro-title">Pick a map</h2>
+            <p id="pd-intro-text">Football is stadiums and famous plays. USA is cities, state capitals and landmarks. World is cities and wonders everywhere.</p>
+            <div class="choices" id="pd-maps" role="radiogroup" aria-label="Map"></div>
+            <button class="btn btn-big" id="pd-start" type="button">Start</button>
+            <ol class="pd-recap" id="pd-recap" hidden></ol>
+            <p class="pd-hint">Tap the map to drop your pin. Drag to move around; pinch, scroll or use + and − to zoom. <kbd>Enter</kbd> locks in your guess.</p>
+          </div>
+
+          <div class="pd-play" id="pd-play" hidden>
+            <div class="pd-top">
+              <span id="pd-progress">Place 1 of 10</span>
+              <span class="pd-kind" id="pd-kind"></span>
+              <span>Score <strong id="pd-score">0</strong></span>
+            </div>
+            <div class="pd-timer" id="pd-timer"><div id="pd-bar"></div></div>
+            <div class="pd-clue">
+              <span class="pd-find">Find</span>
+              <h2 id="pd-place"></h2>
+              <span class="pd-secs"><span id="pd-secs"></span>s</span>
+            </div>
+
+            <div class="pd-map" id="pd-map" tabindex="0" role="application"
+                 aria-label="Map. Tap or click to drop your pin. Arrow keys move the map, plus and minus zoom, Space drops the pin in the middle.">
+              <svg id="pd-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+              <div class="pd-cross" aria-hidden="true"></div>
+              <div class="pd-zoom">
+                <button type="button" id="pd-zoom-in" aria-label="Zoom in">+</button>
+                <button type="button" id="pd-zoom-out" aria-label="Zoom out">−</button>
+                <button type="button" id="pd-zoom-reset" aria-label="Show the whole map">⤢</button>
+              </div>
+            </div>
+
+            <div class="pd-after">
+              <p class="pd-feedback" id="pd-feedback" aria-live="polite"></p>
+              <button class="btn" id="pd-guess" type="button" disabled>Lock in guess</button>
+              <button class="btn" id="pd-next" type="button" hidden>Next place →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result" id="result" hidden></div>
+      </section>
+
+      <aside class="panel board" id="board"></aside>
+    </div>
+  </main>
+</body>
+</html>

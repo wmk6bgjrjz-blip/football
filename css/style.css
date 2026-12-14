@@ -332,9 +332,11 @@ kbd {
 @keyframes tv-wobble { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg) translateY(-6px); } }
 .tv-hint { font-size: 0.88rem; }
 
-.tv-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 520px; margin: 4px 0 6px; }
-@media (max-width: 480px) { .tv-levels { grid-template-columns: 1fr; } }
-.tv-level {
+/* Option picker (NFL Trivia difficulty, Pin Drop map). Each option sets its own --c colour. */
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 520px; margin: 4px 0 6px; }
+@media (max-width: 480px) { .choices { grid-template-columns: 1fr; } }
+.choice {
+  --c: var(--accent);
   display: grid;
   gap: 2px;
   padding: 12px 10px;
@@ -348,13 +350,10 @@ kbd {
   cursor: pointer;
   transition: border-color 0.12s, background-color 0.12s;
 }
-.tv-level strong { color: var(--text); font-size: 1.05rem; }
-.tv-level[data-level="easy"] { --c: #4ade80; }
-.tv-level[data-level="medium"] { --c: #ffd23f; }
-.tv-level[data-level="hard"] { --c: #ff6b9a; }
-@media (hover: hover) { .tv-level:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--line)); } }
-.tv-level.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--surface)); }
-.tv-level.on strong { color: var(--c); }
+.choice strong { color: var(--text); font-size: 1.05rem; }
+@media (hover: hover) { .choice:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--line)); } }
+.choice.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--surface)); }
+.choice.on strong { color: var(--c); }
 
 .tv-top {
   display: flex;
@@ -426,6 +425,137 @@ kbd {
 .tv-feedback { flex: 1 1 240px; margin: 0; font-weight: 700; }
 .tv-feedback.good { color: var(--good); }
 .tv-feedback.bad { color: var(--bad); }
+
+/* ---------- Pin Drop ---------- */
+
+.pd-stage { padding: 22px; border-radius: 16px; background: var(--surface-2); scroll-margin-top: 76px; }
+/* On phones, give the map as much width as possible. */
+@media (max-width: 560px) {
+  .pd-stage { margin-inline: -14px; padding: 12px; }
+  .pd-map { margin-inline: -12px; border-radius: 0; }
+}
+
+.pd-intro { display: grid; justify-items: center; gap: 12px; padding: 26px 8px; text-align: center; }
+.pd-intro h2 { margin: 0; font-size: clamp(1.6rem, 4.5vw, 2.3rem); color: var(--accent); }
+.pd-intro p { margin: 0; max-width: 46ch; color: var(--muted); }
+.pd-icon { font-size: 60px; line-height: 1; animation: pd-bob 2s ease-in-out infinite; }
+@keyframes pd-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.pd-hint { font-size: 0.88rem; }
+
+.pd-recap { width: 100%; max-width: 520px; margin: 4px 0; padding: 0; list-style: none; text-align: left; counter-reset: pd; }
+.pd-recap li { display: flex; gap: 10px; padding: 7px 4px; border-bottom: 1px solid var(--line); font-size: 0.92rem; counter-increment: pd; }
+.pd-recap li::before { content: counter(pd); flex: none; width: 1.4em; color: var(--muted); font-weight: 700; }
+.pd-recap li > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pd-recap-score { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pd-recap li.bullseye .pd-recap-score { color: var(--good); font-weight: 700; }
+
+.pd-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.pd-top strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.pd-kind {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pd-timer { height: 10px; margin-top: 14px; overflow: hidden; border-radius: 99px; background: var(--line); }
+.pd-timer > div { height: 100%; background: var(--accent); transform-origin: left; }
+.pd-timer.low > div { background: var(--bad); }
+
+.pd-clue { display: flex; align-items: baseline; gap: 10px; margin: 12px 0; }
+.pd-clue h2 { flex: 1; min-width: 0; margin: 0; font-size: clamp(1.2rem, 3.2vw, 1.65rem); line-height: 1.2; }
+.pd-find { color: var(--muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.pd-secs { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* The map. Ocean is the background; the SVG draws land, lakes and borders. */
+.pd-map {
+  position: relative;
+  aspect-ratio: var(--ar, 16 / 10);
+  max-height: 70vh;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #10263f;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+@media (max-width: 560px) { .pd-map { aspect-ratio: 4 / 3; } }
+.pd-map[data-map="world"] { background: #0b1324; } /* space around the rounded world */
+.pd-map.dragging { cursor: grabbing; }
+.pd-map:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pd-map svg { display: block; width: 100%; height: 100%; }
+.pd-map path { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.pd-sphere { fill: #10263f; stroke: #2a4a70; stroke-width: 1; }
+.pd-land { fill: #2d4f74; stroke: #7799c4; stroke-width: 0.8; }
+.pd-other { fill: #203650; stroke: #3b5779; stroke-width: 0.8; }
+.pd-other-border { fill: none; stroke: #3b5779; stroke-width: 0.6; }
+.pd-lake { fill: #10263f; stroke: #5d80aa; stroke-width: 0.6; }
+.pd-border { fill: none; stroke: #7799c4; stroke-width: 0.6; stroke-opacity: 0.7; }
+.pd-line { stroke: #fff; stroke-width: 2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+.pd-pin path { fill: var(--accent); stroke: #2a1408; stroke-width: 1.5; }
+.pd-pin-dot { fill: #fff; }
+.pd-pin-shadow { fill: rgba(0, 0, 0, 0.45); }
+.pd-goal circle { fill: var(--good); stroke: #fff; stroke-width: 2.5; }
+.pd-goal circle.pd-goal-dot { fill: #fff; stroke: none; }
+.pd-goal text {
+  fill: #fff;
+  font: 700 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  paint-order: stroke;
+  stroke: #0b1324;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* Bottom-left: that corner is open ocean (or space) on both maps, so no place hides under the buttons. */
+.pd-zoom { position: absolute; bottom: 10px; left: 10px; display: flex; gap: 6px; }
+.pd-zoom button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(14, 15, 31, 0.85);
+  color: var(--text);
+  font: 700 1.25rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+@media (hover: hover) { .pd-zoom button:hover { border-color: var(--accent); } }
+@media (max-width: 560px) { .pd-zoom { bottom: 8px; left: 8px; } .pd-zoom button { width: 34px; height: 34px; } }
+/* A crosshair in the middle when you're using the keyboard (Space drops the pin there). */
+.pd-cross {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#fff, #fff) center / 2px 100% no-repeat,
+    linear-gradient(#fff, #fff) center / 100% 2px no-repeat;
+}
+.pd-map:focus-visible .pd-cross { opacity: 0.9; }
+
+.pd-after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; margin-top: 12px; }
+.pd-feedback { display: grid; flex: 1 1 240px; gap: 2px; margin: 0; }
+.pd-feedback strong { font-size: 1.05rem; }
+.pd-feedback span { color: var(--muted); font-size: 0.92rem; }
+.pd-feedback.good strong { color: var(--good); }
+.pd-feedback.bad strong { color: var(--bad); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }

@@ -5,9 +5,9 @@
 (() => {
   const ROUND = 10;
   const LEVELS = {
-    easy:   { label: "Easy",   seconds: 15, about: "Rules, teams & big moments" },
-    medium: { label: "Medium", seconds: 12, about: "For real fans" },
-    hard:   { label: "Hard",   seconds: 10, about: "Football nerds only" },
+    easy:   { label: "Easy",   seconds: 15, about: "Rules, teams & big moments", color: "#4ade80" },
+    medium: { label: "Medium", seconds: 12, about: "For real fans", color: "#ffd23f" },
+    hard:   { label: "Hard",   seconds: 10, about: "Football nerds only", color: "#ff6b9a" },
   };
   const BANKS = window.TRIVIA_QUESTIONS || {};
   const LEVEL_KEY = "arcade.trivia.level";
@@ -79,8 +79,9 @@
     levelsEl.replaceChildren(...Object.entries(LEVELS).map(([key, info]) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "tv-level";
+      btn.className = "choice";
       btn.dataset.level = key;
+      btn.style.setProperty("--c", info.color);
       btn.setAttribute("role", "radio");
       const name = document.createElement("strong");
       name.textContent = info.label;
@@ -114,8 +115,8 @@
     intro.hidden = true;
     play.hidden = false;
     showQuestion();
-    // On small screens, bring the question and answers into view.
-    if (answersEl.getBoundingClientRect().bottom > window.innerHeight) {
+    // Bring the question and answers into view (on phones you scroll down to reach Start).
+    if (play.parentElement.getBoundingClientRect().top < 70 || answersEl.getBoundingClientRect().bottom > window.innerHeight) {
       play.parentElement.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
