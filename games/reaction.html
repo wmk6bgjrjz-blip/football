@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Draw</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="../js/config.js"></script>
+  <script defer src="../js/site.js"></script>
+  <script defer src="../js/scores.js"></script>
+  <script defer src="../js/game-page.js"></script>
+  <script defer src="../js/games/reaction.js"></script>
+</head>
+<body data-page="Quick Draw" style="--accent: #ffd23f">
+  <header class="topbar">
+    <a class="brand" href="../index.html" data-site-name>Arcade</a>
+    <div id="player-slot"></div>
+  </header>
+
+  <main class="wrap">
+    <a class="back" href="../index.html">← All games</a>
+    <div class="game-layout">
+      <section class="panel">
+        <div class="game-head">
+          <h1>Quick Draw</h1>
+          <p>Wait for green, then click as fast as you can. Five rounds; your average is your score.</p>
+        </div>
+
+        <div class="rx-pad" id="rx-pad" role="button" tabindex="0" data-state="idle" aria-live="polite">
+          <h2 id="rx-title">Click to start</h2>
+          <p id="rx-sub">or press Space</p>
+        </div>
+        <div class="rx-rounds" id="rx-rounds"></div>
+
+        <div class="result" id="result" hidden></div>
+      </section>
+
+      <aside class="panel board" id="board"></aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dodge</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="../js/config.js"></script>
+  <script defer src="../js/site.js"></script>
+  <script defer src="../js/scores.js"></script>
+  <script defer src="../js/game-page.js"></script>
+  <script defer src="../js/games/dodge.js"></script>
+</head>
+<body data-page="Dodge" style="--accent: #3ee0c4">
+  <header class="topbar">
+    <a class="brand" href="../index.html" data-site-name>Arcade</a>
+    <div id="player-slot"></div>
+  </header>
+
+  <main class="wrap">
+    <a class="back" href="../index.html">← All games</a>
+    <div class="game-layout">
+      <section class="panel">
+        <div class="game-head">
+          <h1>Dodge</h1>
+          <p>Every block that falls past you is a point. Get hit once and it's over.</p>
+        </div>
+
+        <div class="dg-wrap">
+          <canvas class="dg-canvas" id="dg-canvas" aria-label="Dodge game area"></canvas>
+          <div class="dg-hud"><span id="dg-score">0 dodged</span><span id="dg-time">0.0s</span></div>
+          <div class="dg-overlay" id="dg-overlay">
+            <h2 id="dg-title">Dodge</h2>
+            <p id="dg-sub">Click, tap, or press Space to start</p>
+          </div>
+        </div>
+        <p class="controls-hint">Move with <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd>, the mouse, or drag with your finger.</p>
+
+        <div class="result" id="result" hidden></div>
+      </section>
+
+      <aside class="panel board" id="board"></aside>
+    </div>
+  </main>
+</body>
+</html>

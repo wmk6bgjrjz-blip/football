@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcade</title>
+  <meta name="description" content="Quick mini-games with leaderboards. Play, then beat your friends.">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/site.js"></script>
+  <script defer src="js/scores.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" data-site-name>Arcade</a>
+    <div id="player-slot"></div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Pick a game.<br><span>Beat your friends.</span></h1>
+      <p>Every game has a leaderboard. Set your name in the top corner once and it's used everywhere.</p>
+    </section>
+
+    <section class="grid" id="games"></section>
+
+    <p class="note" id="mode-note" hidden>
+      Heads up: the leaderboards aren't shared yet, so scores only save on this device.
+    </p>
+
+    <p class="footer">Made by friends, for friends.</p>
+  </main>
+
+  <script defer src="js/hub.js"></script>
+</body>
+</html>
