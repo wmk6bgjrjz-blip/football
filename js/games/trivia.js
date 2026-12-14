@@ -1,15 +1,24 @@
-// NFL Trivia (football-nerd mode): 10 timed multiple-choice questions.
+// NFL Trivia: 10 timed multiple-choice questions at the difficulty you pick.
 // Right answer = 500 to 1,000 points (faster = more), plus a streak bonus.
+// Each difficulty has its own question set (js/games/trivia-questions.js)
+// and its own leaderboard.
 (() => {
   const ROUND = 10;
-  const LIMIT = 12_000; // ms per question
-  const BANK = window.TRIVIA_QUESTIONS || [];
-  const BAG_KEY = "arcade.trivia.bag.v3"; // v3 = football-nerd question bank
+  const LEVELS = {
+    easy:   { label: "Easy",   seconds: 15, about: "Rules, teams & big moments" },
+    medium: { label: "Medium", seconds: 12, about: "For real fans" },
+    hard:   { label: "Hard",   seconds: 10, about: "Football nerds only" },
+  };
+  const BANKS = window.TRIVIA_QUESTIONS || {};
+  const LEVEL_KEY = "arcade.trivia.level";
+  const bagKey = (lvl) => `arcade.trivia.bag.v4.${lvl}`;
+  const boardFor = (lvl) => `trivia-${lvl}`;
 
   const $ = (id) => document.getElementById(id);
   const intro = $("tv-intro");
   const introTitle = $("tv-intro-title");
   const introText = $("tv-intro-text");
+  const levelsEl = $("tv-levels");
   const startBtn = $("tv-start");
   const play = $("tv-play");
   const progressEl = $("tv-progress");
@@ -24,6 +33,8 @@
   const feedbackEl = $("tv-feedback");
   const nextBtn = $("tv-next");
 
+  let level = "medium";
+  let limit = LEVELS.medium.seconds * 1000; // ms per question for the game in progress
   let questions = [];
   let idx = 0;
   let score = 0;
@@ -32,6 +43,11 @@
   let correct = 0;
   let shownAt = 0;
   let answered = true;
+
+  try {
+    const saved = localStorage.getItem(LEVEL_KEY);
+    if (LEVELS[saved]) level = saved;
+  } catch { /* private mode */ }
 
   function shuffle(arr) {
     for (let i = arr.length - 1; i > 0; i--) {
@@ -42,23 +58,57 @@
   }
 
   // Deal questions from a shuffled "bag" saved in the browser, so you see
-  // every question once before any of them repeat.
-  function dealQuestions(n) {
+  // every question at a level once before any of them repeat.
+  function dealQuestions(lvl, n) {
+    const bank = BANKS[lvl] || [];
     let bag;
-    try { bag = JSON.parse(localStorage.getItem(BAG_KEY)); } catch { bag = null; }
+    try { bag = JSON.parse(localStorage.getItem(bagKey(lvl))); } catch { bag = null; }
     if (!Array.isArray(bag)) bag = [];
-    bag = [...new Set(bag.filter((i) => Number.isInteger(i) && i >= 0 && i < BANK.length))];
+    bag = [...new Set(bag.filter((i) => Number.isInteger(i) && i >= 0 && i < bank.length))];
     if (bag.length < n) {
       const inBag = new Set(bag);
-      bag = bag.concat(shuffle([...BANK.keys()].filter((i) => !inBag.has(i))));
+      bag = bag.concat(shuffle([...bank.keys()].filter((i) => !inBag.has(i))));
     }
-    try { localStorage.setItem(BAG_KEY, JSON.stringify(bag.slice(n))); } catch { /* private mode */ }
-    return bag.slice(0, n).map((i) => BANK[i]);
+    try { localStorage.setItem(bagKey(lvl), JSON.stringify(bag.slice(n))); } catch { /* private mode */ }
+    return bag.slice(0, n).map((i) => bank[i]);
   }
+
+  // ---------- Difficulty picker ----------
+
+  function renderLevels() {
+    levelsEl.replaceChildren(...Object.entries(LEVELS).map(([key, info]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tv-level";
+      btn.dataset.level = key;
+      btn.setAttribute("role", "radio");
+      const name = document.createElement("strong");
+      name.textContent = info.label;
+      const about = document.createElement("span");
+      about.textContent = `${info.about} · ${info.seconds}s`;
+      btn.append(name, about);
+      btn.addEventListener("click", () => setLevel(key));
+      return btn;
+    }));
+  }
+
+  function setLevel(key) {
+    level = key;
+    try { localStorage.setItem(LEVEL_KEY, key); } catch { /* private mode */ }
+    for (const btn of levelsEl.children) {
+      const on = btn.dataset.level === key;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-checked", String(on));
+    }
+    GamePage.setBoard(boardFor(key), LEVELS[key].label);
+  }
+
+  // ---------- Playing ----------
 
   function start() {
     GamePage.reset();
-    questions = dealQuestions(ROUND);
+    limit = LEVELS[level].seconds * 1000;
+    questions = dealQuestions(level, ROUND);
     idx = score = streak = bestStreak = correct = 0;
     scoreEl.textContent = "0";
     intro.hidden = true;
@@ -72,7 +122,7 @@
 
   function showQuestion() {
     const q = questions[idx];
-    progressEl.textContent = `Question ${idx + 1} of ${questions.length}`;
+    progressEl.textContent = `${LEVELS[level].label} · Question ${idx + 1} of ${questions.length}`;
     catEl.textContent = q.c;
     questionEl.textContent = q.q;
     streakEl.textContent = streak >= 2 ? `🔥 ${streak} in a row` : "";
@@ -96,6 +146,11 @@
       return btn;
     }));
 
+    // Show a full clock right away (not the last game's leftover time).
+    secsEl.textContent = String(limit / 1000);
+    bar.style.transform = "scaleX(1)";
+    timerEl.classList.remove("low");
+
     answered = false;
     shownAt = performance.now();
     requestAnimationFrame(tick);
@@ -103,10 +158,10 @@
 
   function tick() {
     if (answered) return;
-    const left = Math.max(0, LIMIT - (performance.now() - shownAt));
-    bar.style.transform = `scaleX(${left / LIMIT})`;
+    const left = Math.max(0, limit - (performance.now() - shownAt));
+    bar.style.transform = `scaleX(${left / limit})`;
     secsEl.textContent = String(Math.ceil(left / 1000));
-    timerEl.classList.toggle("low", left < 5000);
+    timerEl.classList.toggle("low", left < limit / 3);
     if (left <= 0) return choose(null);
     requestAnimationFrame(tick);
   }
@@ -115,7 +170,7 @@
     if (answered) return;
     answered = true;
     const q = questions[idx];
-    const elapsed = Math.min(performance.now() - shownAt, LIMIT);
+    const elapsed = Math.min(performance.now() - shownAt, limit);
     const right = text === q.a;
 
     let msg;
@@ -123,7 +178,7 @@
       correct++;
       streak++;
       bestStreak = Math.max(bestStreak, streak);
-      const speedPoints = Math.round(1000 * (1 - elapsed / LIMIT / 2)); // 1,000 instantly, 500 at the buzzer
+      const speedPoints = Math.round(1000 * (1 - elapsed / limit / 2)); // 1,000 instantly, 500 at the buzzer
       const bonus = Math.min((streak - 1) * 100, 500);
       score += speedPoints + bonus;
       msg = `Correct! +${speedPoints.toLocaleString()}` + (bonus ? ` and a 🔥 streak bonus of +${bonus}` : "");
@@ -157,13 +212,15 @@
     idx++;
     if (idx < questions.length) return showQuestion();
 
+    const label = LEVELS[level].label;
     play.hidden = true;
     intro.hidden = false;
-    introTitle.textContent = `${score.toLocaleString()} points!`;
+    introTitle.textContent = `${score.toLocaleString()} points on ${label}!`;
     introText.textContent = `You got ${correct} of ${questions.length} right` +
-      (bestStreak >= 2 ? `, with a best streak of ${bestStreak} in a row.` : ".");
+      (bestStreak >= 2 ? `, with a best streak of ${bestStreak} in a row.` : ".") +
+      " Go again, or try another difficulty.";
     startBtn.textContent = "Play again";
-    GamePage.finish(score, `${correct}/${questions.length} right · best streak ${bestStreak}`);
+    GamePage.finish(score, `${label} · ${correct}/${questions.length} right · best streak ${bestStreak}`);
   }
 
   nextBtn.addEventListener("click", next);
@@ -180,5 +237,7 @@
     }
   });
 
-  GamePage.init({ id: "trivia", restart: start });
+  GamePage.init({ id: "trivia", board: boardFor(level), boardLabel: LEVELS[level].label, restart: start });
+  renderLevels();
+  setLevel(level);
 })();

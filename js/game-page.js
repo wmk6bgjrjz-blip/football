@@ -1,8 +1,13 @@
 // The leaderboard panel and the "save your score" box on every game page.
 // A game calls GamePage.init({ id, restart }) once, GamePage.reset() when a
 // new round starts, and GamePage.finish(score, detail) when it ends.
+// A game with several leaderboards (like NFL Trivia's difficulties) passes
+// init({ board, boardLabel }) and calls GamePage.setBoard(board, label) to switch.
 const GamePage = (() => {
   let game = null;
+  let boardId = null;    // which leaderboard is shown and saved to
+  let boardLabel = "";
+  let titleEl = null;
   let restart = null;
   const $ = (id) => document.getElementById(id);
 
@@ -15,8 +20,18 @@ const GamePage = (() => {
 
   function init(opts) {
     game = Site.game(opts.id);
+    boardId = opts.board || game.id;
+    boardLabel = opts.boardLabel || "";
     restart = opts.restart || null;
     buildBoard();
+    refresh();
+  }
+
+  function setBoard(id, label = "") {
+    boardLabel = label;
+    titleEl.textContent = boardLabel ? `Leaderboard · ${boardLabel}` : "Leaderboard";
+    if (id === boardId) return;
+    boardId = id;
     refresh();
   }
 
@@ -26,7 +41,8 @@ const GamePage = (() => {
     const refreshBtn = el("button", "link-btn", "Refresh");
     refreshBtn.type = "button";
     refreshBtn.addEventListener("click", refresh);
-    head.append(el("h2", null, "Leaderboard"), refreshBtn);
+    titleEl = el("h2", null, boardLabel ? `Leaderboard · ${boardLabel}` : "Leaderboard");
+    head.append(titleEl, refreshBtn);
 
     const list = el("ol", "board-list");
     list.id = "board-list";
@@ -38,9 +54,11 @@ const GamePage = (() => {
 
   async function refresh() {
     const list = $("board-list");
+    const id = boardId;
     list.replaceChildren(el("li", "board-msg", "Loading…"));
     try {
-      const rows = await Scores.top(game.id, { lowerIsBetter: game.lowerIsBetter, limit: 10 });
+      const rows = await Scores.top(id, { lowerIsBetter: game.lowerIsBetter, limit: 10 });
+      if (id !== boardId) return; // switched boards while this was loading
       if (!rows.length) {
         list.replaceChildren(el("li", "board-msg", "No scores yet. Be the first!"));
         return;
@@ -53,6 +71,7 @@ const GamePage = (() => {
         return li;
       }));
     } catch (err) {
+      if (id !== boardId) return;
       list.replaceChildren(el("li", "board-msg", `Couldn't load the leaderboard (${err.message}).`));
     }
   }
@@ -65,6 +84,7 @@ const GamePage = (() => {
 
   function finish(score, detail) {
     const box = $("result");
+    const board = boardId; // save to the board this round was played on
     const scoreEl = el("p", "result-score", game.format(score));
     const parts = [el("p", "result-label", "Your score"), scoreEl];
     if (detail) parts.push(el("p", "result-detail", detail));
@@ -94,10 +114,10 @@ const GamePage = (() => {
       saveBtn.disabled = input.disabled = true;
       msg.textContent = "Saving…";
       try {
-        await Scores.submit(game.id, name, score);
+        await Scores.submit(board, name, score);
         msg.textContent = "Saved!";
         saveBtn.textContent = "Saved";
-        refresh();
+        if (board === boardId) refresh();
       } catch (err) {
         msg.textContent = `Couldn't save (${err.message}). Try again.`;
         saveBtn.disabled = input.disabled = false;
@@ -123,5 +143,5 @@ const GamePage = (() => {
     return t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName));
   }
 
-  return { init, reset, finish, refresh, isTyping };
+  return { init, setBoard, reset, finish, refresh, isTyping };
 })();

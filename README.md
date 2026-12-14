@@ -8,7 +8,7 @@ Games so far:
 | --- | --- | --- |
 | **Quick Draw** | Click the moment the pad turns green, 5 rounds | Average reaction time (lower wins) |
 | **Dodge** | Slide left and right to avoid falling blocks | Blocks dodged |
-| **NFL Trivia** | 10 deep-cut football questions, 12 seconds each | Points: up to 1,000 per answer (faster = more) plus streak bonuses |
+| **NFL Trivia** | 10 football questions on Easy (15s), Medium (12s) or Hard (10s); each has its own leaderboard | Points: up to 1,000 per answer (faster = more) plus streak bonuses |
 
 It's plain HTML, CSS and JavaScript: there's nothing to install or build.
 
@@ -71,7 +71,7 @@ Until you do this, scores only save on each person's own device.
 
 ## Add NFL Trivia questions
 
-Open `js/games/trivia-questions.js` and add a line like this anywhere in the list:
+Open `js/games/trivia-questions.js`. It has three lists, `easy`, `medium` and `hard`. Add a line like this to the one that fits:
 
 ```js
 { c: "Teams", q: "Which team plays in Green Bay?", a: "Packers", w: ["Bears", "Vikings", "Lions"] },

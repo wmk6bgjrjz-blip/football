@@ -26,9 +26,11 @@ const Site = (() => {
     {
       id: "trivia",
       title: "NFL Trivia",
-      blurb: "10 deep-cut questions only real football nerds know. Answer fast for more points and build a streak.",
+      blurb: "10 football questions against the clock, on Easy, Medium or Hard. Answer fast for more points.",
       icon: "🏈",
       accent: "#4ade80",
+      board: "trivia-hard", // the home page shows the top Hard score
+      boardLabel: "Hard",
       lowerIsBetter: false,
       format: (s) => `${s.toLocaleString()} pts`,
     },

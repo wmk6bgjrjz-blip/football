@@ -24,14 +24,15 @@
       <section class="panel">
         <div class="game-head">
           <h1>NFL Trivia</h1>
-          <p>10 deep-cut questions, 12 seconds each. A right answer is worth up to 1,000 points: the faster you answer, the more you get. Answer several right in a row for streak bonuses.</p>
+          <p>10 questions against the clock. A right answer is worth up to 1,000 points: the faster you answer, the more you get. Answer several right in a row for streak bonuses. Each difficulty has its own leaderboard.</p>
         </div>
 
         <div class="tv-stage">
           <div class="tv-intro" id="tv-intro">
             <div class="tv-ball" aria-hidden="true">🏈</div>
-            <h2 id="tv-intro-title">Only real football nerds need apply</h2>
-            <p id="tv-intro-text">Old Super Bowl MVPs, weird records, forgotten draft picks, rulebook oddities and plays from every era. The wrong answers are sneaky.</p>
+            <h2 id="tv-intro-title">Pick your difficulty</h2>
+            <p id="tv-intro-text">Easy is for anyone who watches football. Hard is old Super Bowl MVPs, weird records and forgotten draft picks.</p>
+            <div class="tv-levels" id="tv-levels" role="radiogroup" aria-label="Difficulty"></div>
             <button class="btn btn-big" id="tv-start" type="button">Start</button>
             <p class="tv-hint">Tip: press <kbd>1</kbd>–<kbd>4</kbd> to answer and <kbd>Enter</kbd> for the next question.</p>
           </div>
@@ -43,7 +44,7 @@
               <span>Score <strong id="tv-score">0</strong></span>
             </div>
             <div class="tv-timer" id="tv-timer"><div id="tv-bar"></div></div>
-            <div class="tv-secs"><span id="tv-streak"></span><span><span id="tv-secs">12</span>s</span></div>
+            <div class="tv-secs"><span id="tv-streak"></span><span><span id="tv-secs"></span>s</span></div>
             <h2 class="tv-question" id="tv-question"></h2>
             <div class="tv-answers" id="tv-answers"></div>
             <div class="tv-after">

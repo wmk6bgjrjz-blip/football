@@ -332,6 +332,30 @@ kbd {
 @keyframes tv-wobble { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg) translateY(-6px); } }
 .tv-hint { font-size: 0.88rem; }
 
+.tv-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 520px; margin: 4px 0 6px; }
+@media (max-width: 480px) { .tv-levels { grid-template-columns: 1fr; } }
+.tv-level {
+  display: grid;
+  gap: 2px;
+  padding: 12px 10px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s;
+}
+.tv-level strong { color: var(--text); font-size: 1.05rem; }
+.tv-level[data-level="easy"] { --c: #4ade80; }
+.tv-level[data-level="medium"] { --c: #ffd23f; }
+.tv-level[data-level="hard"] { --c: #ff6b9a; }
+@media (hover: hover) { .tv-level:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--line)); } }
+.tv-level.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--surface)); }
+.tv-level.on strong { color: var(--c); }
+
 .tv-top {
   display: flex;
   flex-wrap: wrap;

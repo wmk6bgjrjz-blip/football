@@ -26,12 +26,12 @@
     card.append(icon, title, blurb, best);
     grid.append(card);
 
-    Scores.top(g.id, { lowerIsBetter: g.lowerIsBetter, limit: 1 })
+    Scores.top(g.board || g.id, { lowerIsBetter: g.lowerIsBetter, limit: 1 })
       .then(([top]) => {
         if (!top) { best.textContent = "No scores yet. Be the first!"; return; }
         const who = document.createElement("strong");
         who.textContent = top.name;
-        best.replaceChildren("Top: ", who, ` · ${g.format(top.score)}`);
+        best.replaceChildren(g.boardLabel ? `Top on ${g.boardLabel}: ` : "Top: ", who, ` · ${g.format(top.score)}`);
       })
       .catch(() => { best.textContent = "Leaderboard unavailable right now."; });
   }
