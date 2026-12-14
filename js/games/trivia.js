@@ -1,10 +1,10 @@
-// NFL Trivia (hard mode): 10 timed multiple-choice questions.
+// NFL Trivia (football-nerd mode): 10 timed multiple-choice questions.
 // Right answer = 500 to 1,000 points (faster = more), plus a streak bonus.
 (() => {
   const ROUND = 10;
   const LIMIT = 12_000; // ms per question
   const BANK = window.TRIVIA_QUESTIONS || [];
-  const BAG_KEY = "arcade.trivia.bag.v2"; // v2 = hard question bank
+  const BAG_KEY = "arcade.trivia.bag.v3"; // v3 = football-nerd question bank
 
   const $ = (id) => document.getElementById(id);
   const intro = $("tv-intro");

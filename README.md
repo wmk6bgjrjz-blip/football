@@ -8,7 +8,7 @@ Games so far:
 | --- | --- | --- |
 | **Quick Draw** | Click the moment the pad turns green, 5 rounds | Average reaction time (lower wins) |
 | **Dodge** | Slide left and right to avoid falling blocks | Blocks dodged |
-| **NFL Trivia** | 10 hard football questions, 12 seconds each | Points: up to 1,000 per answer (faster = more) plus streak bonuses |
+| **NFL Trivia** | 10 deep-cut football questions, 12 seconds each | Points: up to 1,000 per answer (faster = more) plus streak bonuses |
 
 It's plain HTML, CSS and JavaScript: there's nothing to install or build.
 
