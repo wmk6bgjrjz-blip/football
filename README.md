@@ -8,7 +8,7 @@ Games so far:
 | --- | --- | --- |
 | **Quick Draw** | Click the moment the pad turns green, 5 rounds | Average reaction time (lower wins) |
 | **Dodge** | Slide left and right to avoid falling blocks | Blocks dodged |
-| **Math Sprint** | Answer as many problems as you can in 60 seconds | Correct answers |
+| **NFL Trivia** | 10 football questions, 15 seconds each | Points: up to 1,000 per answer (faster = more) plus streak bonuses |
 
 It's plain HTML, CSS and JavaScript: there's nothing to install or build.
 
@@ -69,13 +69,23 @@ Until you do this, scores only save on each person's own device.
 - Names are limited to 16 characters (letters, numbers, spaces, `_ . -`).
 - Free Supabase projects pause after about a week with no visitors. If the leaderboards stop loading, open the Supabase dashboard and click **Restore project**.
 
+## Add NFL Trivia questions
+
+Open `js/games/trivia-questions.js` and add a line like this anywhere in the list:
+
+```js
+{ c: "Teams", q: "Which team plays in Green Bay?", a: "Packers", w: ["Bears", "Vikings", "Lions"] },
+```
+
+`c` is the category, `q` the question, `a` the right answer and `w` three wrong answers. The answers get shuffled automatically. Stick to facts that won't change (past seasons, retired players, rules) so questions don't go out of date.
+
 ## Change the site name
 
 Edit `siteName` in `js/config.js`.
 
 ## Add a new game
 
-1. Copy one of the pages in `games/` (e.g. `games/math.html`) and give it a new name, like `games/snake.html`. Change the title, description and `--accent` color in it, and point its last `<script>` at your new game file.
+1. Copy one of the pages in `games/` (e.g. `games/dodge.html`) and give it a new name, like `games/snake.html`. Change the title, description and `--accent` color in it, and point its last `<script>` at your new game file.
 2. Write the game in `js/games/snake.js`. When a round starts call `GamePage.reset()`, and when it ends call `GamePage.finish(score)`. At the bottom, call `GamePage.init({ id: "snake", restart: yourStartFunction })`.
 3. Add an entry to the `games` list in `js/site.js` with the same `id`. It shows up on the home page automatically.
 

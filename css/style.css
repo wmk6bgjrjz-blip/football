@@ -321,37 +321,87 @@ kbd {
   font-size: 0.85em;
 }
 
-/* ---------- Math Sprint ---------- */
+/* ---------- NFL Trivia ---------- */
 
-.ms-stage {
+.tv-stage { padding: 22px; border-radius: 16px; background: var(--surface-2); scroll-margin-top: 76px; }
+
+.tv-intro { display: grid; justify-items: center; gap: 12px; padding: 26px 8px; text-align: center; }
+.tv-intro h2 { margin: 0; font-size: clamp(1.6rem, 4.5vw, 2.3rem); color: var(--accent); }
+.tv-intro p { margin: 0; max-width: 44ch; color: var(--muted); }
+.tv-ball { font-size: 64px; line-height: 1; animation: tv-wobble 2.4s ease-in-out infinite; }
+@keyframes tv-wobble { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg) translateY(-6px); } }
+.tv-hint { font-size: 0.88rem; }
+
+.tv-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.tv-top strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.tv-cat {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tv-timer { height: 10px; margin-top: 14px; overflow: hidden; border-radius: 99px; background: var(--line); }
+.tv-timer > div { height: 100%; background: var(--accent); transform-origin: left; }
+.tv-timer.low > div { background: var(--bad); }
+.tv-secs { display: flex; justify-content: space-between; margin-top: 6px; color: var(--muted); font-size: 0.85rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tv-question { min-height: 2.5em; margin: 14px 0 18px; font-size: clamp(1.25rem, 3.2vw, 1.75rem); line-height: 1.25; }
+
+.tv-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .tv-answers { grid-template-columns: 1fr; } }
+.tv-answer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.1s, opacity 0.2s;
+}
+.tv-answer:nth-child(1) { --c: #ffd23f; }
+.tv-answer:nth-child(2) { --c: #3ee0c4; }
+.tv-answer:nth-child(3) { --c: #ff6b9a; }
+.tv-answer:nth-child(4) { --c: #8b7bff; }
+/* Only on devices with a real mouse: on phones a tap would leave an answer looking picked. */
+@media (hover: hover) { .tv-answer:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--c); } }
+.tv-answer:disabled { cursor: default; color: var(--text); }
+.tv-key {
   display: grid;
-  gap: 18px;
-  justify-items: center;
-  padding: 30px 20px;
-  border-radius: 16px;
-  background: var(--surface-2);
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--c) 22%, transparent);
+  color: var(--c);
+  font-weight: 850;
 }
-.ms-stats { display: flex; justify-content: space-between; width: 100%; max-width: 420px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
-.ms-stats strong { color: var(--text); }
-.ms-bar { width: 100%; max-width: 420px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
-.ms-bar > div { height: 100%; width: 100%; background: var(--accent); transform-origin: left; }
-.ms-problem { margin: 10px 0 0; font-size: clamp(2.6rem, 9vw, 4.2rem); font-weight: 850; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-.ms-input {
-  width: 200px !important;
-  padding: 12px 16px !important;
-  font-size: 1.8rem !important;
-  font-weight: 750;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-.ms-input.good { border-color: var(--good) !important; }
-.ms-input.bad { border-color: var(--bad) !important; animation: shake 0.3s; }
-@keyframes shake {
-  25% { transform: translateX(-6px); }
-  50% { transform: translateX(6px); }
-  75% { transform: translateX(-3px); }
-}
-.ms-help { margin: 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
+.tv-answer.correct { border-color: var(--good); background: color-mix(in srgb, var(--good) 20%, var(--surface)); }
+.tv-answer.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 20%, var(--surface)); }
+.tv-answer.dim { opacity: 0.4; }
+
+.tv-after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; margin-top: 14px; }
+.tv-feedback { flex: 1 1 240px; margin: 0; font-weight: 700; }
+.tv-feedback.good { color: var(--good); }
+.tv-feedback.bad { color: var(--bad); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }

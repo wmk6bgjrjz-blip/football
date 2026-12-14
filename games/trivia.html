@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFL Trivia</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="../js/config.js"></script>
+  <script defer src="../js/site.js"></script>
+  <script defer src="../js/scores.js"></script>
+  <script defer src="../js/game-page.js"></script>
+  <script defer src="../js/games/trivia-questions.js"></script>
+  <script defer src="../js/games/trivia.js"></script>
+</head>
+<body data-page="NFL Trivia" style="--accent: #4ade80">
+  <header class="topbar">
+    <a class="brand" href="../index.html" data-site-name>Arcade</a>
+    <div id="player-slot"></div>
+  </header>
+
+  <main class="wrap">
+    <a class="back" href="../index.html">← All games</a>
+    <div class="game-layout">
+      <section class="panel">
+        <div class="game-head">
+          <h1>NFL Trivia</h1>
+          <p>10 questions, 15 seconds each. A right answer is worth up to 1,000 points: the faster you answer, the more you get. Answer several right in a row for streak bonuses.</p>
+        </div>
+
+        <div class="tv-stage">
+          <div class="tv-intro" id="tv-intro">
+            <div class="tv-ball" aria-hidden="true">🏈</div>
+            <h2 id="tv-intro-title">Ready for kickoff?</h2>
+            <p id="tv-intro-text">Questions about rules, Super Bowls, legends, teams and famous plays.</p>
+            <button class="btn btn-big" id="tv-start" type="button">Start</button>
+            <p class="tv-hint">Tip: press <kbd>1</kbd>–<kbd>4</kbd> to answer and <kbd>Enter</kbd> for the next question.</p>
+          </div>
+
+          <div class="tv-play" id="tv-play" hidden>
+            <div class="tv-top">
+              <span id="tv-progress">Question 1 of 10</span>
+              <span class="tv-cat" id="tv-cat"></span>
+              <span>Score <strong id="tv-score">0</strong></span>
+            </div>
+            <div class="tv-timer" id="tv-timer"><div id="tv-bar"></div></div>
+            <div class="tv-secs"><span id="tv-streak"></span><span><span id="tv-secs">15</span>s</span></div>
+            <h2 class="tv-question" id="tv-question"></h2>
+            <div class="tv-answers" id="tv-answers"></div>
+            <div class="tv-after">
+              <p class="tv-feedback" id="tv-feedback" aria-live="polite"></p>
+              <button class="btn" id="tv-next" type="button" hidden>Next question →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result" id="result" hidden></div>
+      </section>
+
+      <aside class="panel board" id="board"></aside>
+    </div>
+  </main>
+</body>
+</html>

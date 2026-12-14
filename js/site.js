@@ -24,13 +24,13 @@ const Site = (() => {
       format: (s) => `${s} dodged`,
     },
     {
-      id: "math",
-      title: "Math Sprint",
-      blurb: "Solve as many problems as you can in 60 seconds. They get harder as you go.",
-      icon: "∑",
-      accent: "#ff6b9a",
+      id: "trivia",
+      title: "NFL Trivia",
+      blurb: "10 football questions against the clock. Answer fast for more points and build a streak.",
+      icon: "🏈",
+      accent: "#4ade80",
       lowerIsBetter: false,
-      format: (s) => `${s} correct`,
+      format: (s) => `${s.toLocaleString()} pts`,
     },
   ];
 
